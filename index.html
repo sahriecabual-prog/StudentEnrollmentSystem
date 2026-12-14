@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Enter student and enrollment information and review the submitted record.">
+  <title>Student Information and Enrollment System</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="page-title">
+      <h1 id="page-title">Student Information and Enrollment System</h1>
+
+      <form id="enrollment-form">
+        <fieldset>
+          <legend>Student Information</legend>
+          <label for="student-id">Student ID</label>
+          <input id="student-id" name="studentId" type="text" required maxlength="30" placeholder="e.g. 2025-001">
+
+          <label for="full-name">Full Name</label>
+          <input id="full-name" name="fullName" type="text" autocomplete="name" required maxlength="100" placeholder="Enter full name">
+
+          <label for="course">Course</label>
+          <input id="course" name="course" type="text" required maxlength="100" placeholder="e.g. BS Information Technology">
+
+          <label for="year-level">Year Level</label>
+          <select id="year-level" name="yearLevel" required>
+            <option value="First Year">First Year</option>
+            <option value="Second Year">Second Year</option>
+            <option value="Third Year">Third Year</option>
+            <option value="Fourth Year">Fourth Year</option>
+          </select>
+        </fieldset>
+
+        <fieldset>
+          <legend>Enrollment Information</legend>
+          <label for="subject-name">Subject Name</label>
+          <input id="subject-name" name="subjectName" type="text" required maxlength="100" placeholder="e.g. Introduction to Computing">
+
+          <label for="enrollment-status">Enrollment Status</label>
+          <select id="enrollment-status" name="enrollmentStatus" required>
+            <option value="Enrolled">Enrolled</option>
+            <option value="Pending">Pending</option>
+            <option value="Dropped">Dropped</option>
+          </select>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="button button-submit" type="submit">Submit</button>
+          <button class="button button-clear" type="reset">Clear</button>
+        </div>
+      </form>
+
+      <section id="result" class="result" aria-labelledby="result-title" aria-live="polite" hidden>
+        <h2 id="result-title">Student Information</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Student ID</th><td id="result-student-id"></td></tr>
+            <tr><th scope="row">Full Name</th><td id="result-full-name"></td></tr>
+            <tr><th scope="row">Course</th><td id="result-course"></td></tr>
+            <tr><th scope="row">Year Level</th><td id="result-year-level"></td></tr>
+          </tbody>
+        </table>
+
+        <h2>Enrollment Information</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Subject Name</th><td id="result-subject-name"></td></tr>
+            <tr>
+              <th scope="row">Enrollment Status</th>
+              <td><span id="result-enrollment-status" class="status-badge"></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
